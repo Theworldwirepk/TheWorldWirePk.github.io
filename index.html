@@ -262,9 +262,10 @@
   <div class="wrap nav-in">
     <div class="nav-brand">The World <span>Wire</span></div>
     <div class="cats" id="cats" role="group" aria-label="News categories"></div>
+    <a class="chipbtn" href="#bulletin" style="text-decoration:none;font-weight:800;color:var(--red)">Bulletin</a>
     <label class="search">
-      <span style="position:absolute;left:-9999px">Search stories</span>
-      <input id="searchInput" type="search" placeholder="Search stories…" autocomplete="off" />
+      <span style="position:absolute;left:-9999px">Search news</span>
+      <input id="searchInput" type="search" placeholder="Search news…" autocomplete="off" />
     </label>
   </div>
 </div>
@@ -284,11 +285,11 @@
   <section class="block" aria-labelledby="latestH">
     <div class="sec-head"><h2 id="latestH">Latest News</h2><div class="rule"></div><p id="latestCount"></p></div>
     <div class="grid" id="storyGrid"></div>
-    <div class="empty" id="emptyState">No stories match that search yet. Try a name like Babar, Ronaldo or petrol — or pick a category above.</div>
+    <div class="empty" id="emptyState">No news matches that search yet. Try a name like Babar, Ronaldo or petrol — or pick a category above.</div>
   </section>
 
   <!-- Watch -->
-  <section class="block watch" aria-labelledby="watchH">
+  <section class="block watch" id="bulletin" aria-labelledby="watchH">
     <div class="watch-in">
       <div class="sec-head" style="border-bottom-color:#33507F"><h2 id="watchH" style="color:#fff">Watch — Reels &amp; Bulletin</h2><div class="rule"></div></div>
       <div class="watch-grid">
@@ -646,10 +647,10 @@ function renderGrid(){
       '<span class="thumb">'+thumbHTML(s)+'</span>' +
       '<span class="pad"><span class="kicker '+catColor(s.cat)+'" style="align-self:flex-start">'+s.kicker+'</span>' +
       '<h3>'+s.headline+'</h3><p>'+s.standfirst+'</p>' +
-      '<span class="foot"><span class="meta">'+s.cat+' • '+s.date+'</span><span class="readmore">Read story →</span></span></span></button>';
+      '<span class="foot"><span class="meta">'+s.cat+' • '+s.date+'</span><span class="readmore">Read news →</span></span></span></button>';
   }).join("");
   document.getElementById("emptyState").style.display = list.length ? "none" : "block";
-  document.getElementById("latestCount").textContent = list.length + (list.length===1 ? " story" : " stories") + (activeCat!=="All" ? " in "+activeCat : "") + " • Updated 18 Dec 2026";
+  document.getElementById("latestCount").textContent = list.length + (list.length===1 ? " news item" : " news items") + (activeCat!=="All" ? " in "+activeCat : "") + " • Updated 18 Dec 2026";
   bindOpeners(grid);
 }
 
